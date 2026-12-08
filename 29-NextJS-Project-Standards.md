@@ -454,6 +454,27 @@ A page is not complete until it has been checked live, not just read as JSX.
 
 ---
 
+# Production Gates (stack-neutral additions)
+
+These apply on top of the stack rules above. They do not change the stack: stay with the project's language (JS/JSX or TS), styling system and package manager. Never switch package manager, replace the lockfile or add a second styling system without approval.
+
+- **Discovery first.** Inspect router, `package.json`, lockfile, scripts, lint config, env examples and deployment config. Keep the existing router (App Router vs Pages). Plan and get approval before editing when a gate is requested.
+- **Routing.** Internal navigation uses `next/link`. Test direct load and refresh of nested routes, unknown routes (custom `not-found`) and mobile navigation. Add `error.tsx`/`loading` UI where async work needs it. Never show stack traces or secrets to users.
+- **Hydration.** No mismatches from dates, random values, locale, browser APIs or inconsistent markup. Stable list keys. No React key or controlled/uncontrolled warnings. Do not pass non-serializable values across the server/client boundary. Derive values during render instead of using effects.
+- **Interaction.** Menus, dialogs, drawers: Escape, outside click, focus management. No dead click handlers or misleading buttons. Loading, disabled, success and error states where needed. Clean up listeners, observers and animation instances on unmount. Reduced motion respected.
+- **Forms.** Suitable input types, labels, `autocomplete`, helpful errors, duplicate-submit prevention, input preserved after recoverable errors. Client validation is for usability, never a security boundary. Do not claim a form submits to a real service unless it is implemented and tested. Label prototype behaviour as such.
+- **Security.** Secrets only in environment variables, never committed. Provide `.env.example` with placeholder names only. Never expose a private variable through `NEXT_PUBLIC_`. Avoid `dangerouslySetInnerHTML` unless sanitized. `rel="noopener noreferrer"` on new-tab external links. No frontend-only auth. Review third-party packages and scripts before adding them.
+- **SEO.** Page-specific title and description, shared defaults in the layout, canonical only when the production URL is known, Open Graph where required, no duplicate metadata, no unintended `noindex`. Never claim ranking outcomes.
+- **Content.** No `href="#"` or placeholder links unless approved and marked. Do not invent client claims, addresses, testimonials, prices or credentials. Verify phone, email and social links against the supplied requirements.
+- **Assets.** Verify paths and filename casing (case-sensitive hosts). Informative images get meaningful `alt`, decorative get `alt=""`. No hotlinked third-party assets. Configure remote image hosts explicitly. Use the project's font-loading method.
+- **Performance.** Server components by default, minimal client JS, no needless dependencies, review large bundles. Test the **production build**, not dev. Run Lighthouse/PageSpeed only against a reachable URL and record URL, environment, date and results. Never fabricate scores.
+- **Gates before sign-off.** Run the project's lint, type check (if configured), tests (if present) and production build (`next build` or equivalent). Report each command and its real result. Verify a browser was actually used for browser QA.
+- **Deployment readiness.** Confirm platform and Node version, build/start scripts, base path, redirects, trailing slashes, image-optimization compatibility. Document environment variable names only. Do not claim hosting, DNS, headers, SSL, caching or CDN is verified unless checked.
+- **CMS readiness.** Identify likely CMS-managed content and keep repeated structures consistent. Do not build CMS schemas, APIs or connections, or invent endpoints, unless that phase is approved.
+- **Final report.** End each phase with the acceptance report format in Chapter 35 §3.
+
+---
+
 # Mandatory Rules
 
 Every Next.js page/feature built under this standard MUST:

@@ -164,6 +164,8 @@ Verify:
 - [ ] Sticky header animation implemented (Chapter 16 — *Sticky Header Animation*).
 - [ ] Lighthouse 100 / 100 / 100 / 100 achieved with `noindex, nofollow` kept (Chapter 15 — *Lighthouse 100 Target*).
 - [ ] Documentation added (if required).
+- [ ] Release gates in Chapter 32 passed before completion (zoom 75-150%, security headers, HTML validator, one-open accordions, no overflow).
+- [ ] WordPress projects: Chapters 33 and 34 followed.
 
 ---
 

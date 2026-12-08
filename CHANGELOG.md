@@ -4,6 +4,20 @@
 
 This chapter will be fully populated from the original engineering standard while preserving all explicit rules, checklists, examples, and code samples.
 
+## 2026-12-08 (3)
+
+- **15-Performance.md** - `noindex` rule now has the go-live exit (user's instruction only); Core Web Vitals thresholds and the 3 s load target added. **32-HTML-Release-Gates.md** §10 and §11 now defer to it. **21-Final-QA.md**, **23-New-Project-Checklist.md** link to Chapter 32.
+
+## 2026-12-08 (2)
+
+- **32-HTML-Release-Gates.md** (new) - section heading component, fluid `clamp()` typography and section spacing, 75-150% zoom and device matrix, one-open accordions, no-overflow rule, the four security headers as real response headers, HTML / CSS / console / network / link validation, forms, staging indexing, measured PageSpeed and Core Web Vitals targets, smooth-scroll QA, InterSmart footer credit, CMS-conversion readiness, release-gate table and Definition of Done.
+- **33-WordPress-Standards.md** (new) - HTML-to-WordPress conversion: inspect first, ACF Pro field architecture, prefill all content, editable / removable / deletable, field mapping, theme structure, three-state testing, hardening list (users endpoint, `?author=1`, `readme.html`, reCAPTCHA, SMTP), deliverables and acceptance.
+- **34-WordPress-Deployment-cPanel.md** (new) - Local by Flywheel to GitHub to cPanel terminal deployment SOP (phases A-J), backup and restore, troubleshooting, security checklist. Tokens are never embedded in remote URLs.
+- **35-AI-Tooling-and-Skills.md** (new) - working protocol, project start, final acceptance report, design reference sites, skills by task, Unslop design pass and its priority order.
+- **WORDPRESS-QA-CHECKLIST.md** (new, on-demand) - the 24-section WordPress universal QA checklist.
+- **29-NextJS-Project-Standards.md** - new *Production Gates* section (stack-neutral): routing, hydration, forms, security, SEO, content, assets, build gates, deployment readiness.
+- **README.md** - router rows and chapter list updated.
+
 ## 2026-12-08
 
 - **29-NextJS-Project-Standards.md** - new *Container & Breakpoints* section: `@theme` with `--breakpoint-*: initial` and six breakpoints (sm 640 to 3xl 1920), plus an `@utility container` (15px padding, centered, stepped `max-width`). The container is now exactly `className="container"` (no `mx-auto px-4`). Rule 12 and the Styling System bullets point to it.

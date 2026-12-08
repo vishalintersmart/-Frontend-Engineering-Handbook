@@ -170,7 +170,7 @@ Verify:
 
 - Shared logic centralized.
 - Page-specific logic isolated.
-- No console errors.
+- No console errors (0 errors, warnings reviewed; see Chapter 32 §8).
 - No duplicate initialization.
 
 ---

@@ -66,6 +66,14 @@ Reuse the project's section-spacing tokens (chapter 10). Same spacing between ad
 - **Lighthouse:** aim for 100 in all four categories. If a design requirement blocks it, keep the approved design, do not hack the score, and report the gap and cause. Chapter 15.
 - **Indexing:** keep `noindex, nofollow` on every build until the user announces go-live. Then remind them to remove it (meta tag, `X-Robots-Tag`, `robots.txt`). "Blocked from indexing" is the only accepted SEO failure.
 
+## Honest reporting
+
+Never report a test, score, header, build or browser check that was not actually run. Report real results and the exact commands. A failed target is reported with its measured value and cause, not hidden.
+
+## Release gates
+
+Before calling an HTML / PHP / Laravel build complete, read chapter 32. For WordPress, read 33 (and 34 to deploy). WordPress QA: `WORDPRESS-QA-CHECKLIST.md`, only when asked.
+
 ## QA
 
 On "run QA test" (or "run QA", "QA test", "run the QA audit"): read `FRONTEND-QA-TEST.md` in this folder and run Phase 1 to Phase 8 against the current project. Write `FRONTEND-QA-REPORT.md` in the project root. Load that file only for QA.

@@ -89,6 +89,8 @@ Typical examples include:
 
 LCP should receive priority during implementation.
 
+**Thresholds (75th percentile, field data when available):** LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1. Page load under 3 s on mobile conditions. Record measured values only (Chapter 32 §11).
+
 ---
 
 ## Cumulative Layout Shift (CLS)
@@ -319,7 +321,9 @@ Every project targets **100** in all four Lighthouse categories, mobile and desk
 
 ## Keep noindex, nofollow
 
-Every project stays `noindex, nofollow` (meta robots and, where available, `X-Robots-Tag`). Do **not** remove it to chase a score.
+Every project stays `noindex, nofollow` (meta robots and, where available, `X-Robots-Tag`) through development, staging and delivery. Do **not** remove it to chase a score.
+
+The only exit is an explicit go-live instruction from the user. Then remove the meta tag, `X-Robots-Tag` and the `robots.txt` disallow, and verify canonical URLs and the sitemap (Chapter 32 §10). Never leave production blocked by accident.
 
 Lighthouse's "Page is blocked from indexing" audit fails whenever `noindex` is present, which caps the reported SEO category below 100 (about 66-69). That single audit is the only accepted failure. To prove the target:
 
