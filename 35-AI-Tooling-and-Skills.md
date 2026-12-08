@@ -25,10 +25,15 @@ Skills and references help build faster. They never override approved designs, t
 # 2. Project start
 
 1. Open the project folder and start Claude Code.
-2. Run discovery: stack, router, package manager, scripts, structure, existing components, assets, forms, interactions.
-3. Pick the matching chapters from the README router. Load only those.
-4. Review the discovery report and plan. Approve before implementation.
-5. Check `/memory` to confirm the global `CLAUDE.md` loaded.
+2. Run `PROJECT-INIT-PROMPT.md`. It is discovery only: no edits, installs, migrations or deploys until you authorize them.
+3. Discovery report (facts, assumptions and unknowns labelled): purpose and site type, stack and dependencies (verified from files), structure, pages and components, CMS/theme/plugin architecture, database/API/integrations, design system, verified build/test/lint/deploy commands, risks and missing docs, standards selected and why, Graphify status.
+4. Pick the matching chapters from the README router. Load only those.
+5. Review the report and plan. Approve before implementation.
+6. Check `/memory` to confirm the global `CLAUDE.md` loaded.
+
+**Every new session on an existing project:** read the project `CLAUDE.md`, read the installed Graphify instructions, query the graph for the area you will touch, confirm the current code state, then continue from verified facts. Do not reload large duplicated memory files. Do not invent Graphify commands or assume a graph exists. If Graphify is unavailable, say so and use the project docs.
+
+Update the project graph and notes when architecture decisions, templates, content types, plugins, integrations, migrations, deployment, verified fixes or outstanding issues change. Never put secrets or sensitive personal data in it.
 
 Each project's `CLAUDE.md` holds only its stack, architecture, project-specific rules, key directories and commands, completed work, pending tasks and decisions. Do not copy handbook chapters into it.
 

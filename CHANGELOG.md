@@ -4,6 +4,24 @@
 
 This chapter will be fully populated from the original engineering standard while preserving all explicit rules, checklists, examples, and code samples.
 
+## 2026-12-08 (5)
+
+- **rules/** (new) - path-scoped Claude Code rules: `nextjs.md` (loads on `.jsx` / `.tsx` / `globals.css` / `next.config.*`) and `html-php-wordpress.md` (loads on `.php` / `.html` / `.scss` / `.sass`). **install-rules.ps1** copies them to `~/.claude/rules/`.
+- **CLAUDE.md** - stack-specific responsive, slider, smooth-scroll, sticky-header and Lighthouse rules moved into `rules/`; kept a short container/breakpoint fallback. Always-loaded text cut from about 2,100 to about 1,630 tokens.
+
+## 2026-12-08 (4)
+
+Imported from the Website Engineering System library:
+
+- **36-Forms-and-Email-Delivery.md** (new) - validation split, email-header safety, abuse controls, uploads, SMTP, sender identity, SPF/DKIM/DMARC, honest success feedback, logging, 18-scenario test matrix, SMTP verification procedure.
+- **37-Technical-SEO-and-Indexing.md** (new) - robots vs noindex vs auth, canonicals and hostnames, sitemap, redirect map, structured data, JS rendering, beta and production indexing gate, audit checklist and reporting.
+- **38-Git-and-Release-Workflow.md** (new) - branches, commits, PRs, secrets, repo and server access, environments, backup, rollback, DNS, post-deployment verification, hotfix, Claude Code rules for Git and deploys.
+- **39-Launch-and-Handover.md** (new) - launch ownership and scope, go-live sequence, post-launch monitoring, documentation, handover package and checklist.
+- **14-Accessibility.md** - testing strategy, assistive-technology matrix, defect reporting, never claim full WCAG compliance from a scan. **19-Browser-QA.md** - support matrix, sample widths, evidence record.
+- **standards/** (new, on-demand) - 22 deep-reference library files plus `standards/INDEX.md` mapping each to its handbook owner. The cinematic video standard is not imported.
+- **PROJECT-INIT-PROMPT.md** (new) - discovery-only new-project prompt. **35-AI-Tooling-and-Skills.md** project start and session start rewritten around it and Graphify. **CLAUDE.md** - Safety and scope rules.
+- **README.md** - router rows updated.
+
 ## 2026-12-08 (3)
 
 - **15-Performance.md** - `noindex` rule now has the go-live exit (user's instruction only); Core Web Vitals thresholds and the 3 s load target added. **32-HTML-Release-Gates.md** §10 and §11 now defer to it. **21-Final-QA.md**, **23-New-Project-Checklist.md** link to Chapter 32.

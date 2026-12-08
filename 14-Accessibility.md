@@ -275,6 +275,19 @@ Before completing a page verify:
 
 ---
 
+# Testing Strategy and Reporting
+
+Combine automated and manual checks. Automated scans find common issues; they cannot prove conformance.
+
+- **Automated:** axe, Lighthouse accessibility, WAVE or Accessibility Insights, HTML validation.
+- **Manual:** keyboard-only navigation, visible focus, heading and landmark navigation, form labels and errors, dialog and menu behaviour, zoom and reflow, contrast and non-colour cues, reduced motion, captions and media controls.
+- **Assistive technology where practical:** NVDA with Firefox or Chrome (Windows), VoiceOver with Safari (macOS, iOS), TalkBack with Chrome (Android). Record browser, OS, tool and scenario. Never claim compatibility with a combination that was not tested.
+- **Defect report:** URL and component, WCAG criterion if known, steps, expected vs actual, browser/device/AT, screenshot, severity by real user impact (blocked navigation, form completion, checkout and essential content rank highest), fix, retest result. Do not give every issue the same severity.
+- **Release checklist extras:** page title meaningful, landmarks present, tables have headers, no keyboard traps, focus managed in overlays and route changes, dynamic status messages announced, touch targets and spacing adequate, third-party limitations recorded, tested combinations documented.
+- **Never claim a site is fully WCAG compliant** from Lighthouse, an automated scan or visual inspection. Ask for the target conformance level when it is unspecified and affects the work. Stop and ask if a requested animation or third-party widget conflicts with keyboard or reduced-motion needs. Deep reference: `standards/UNIVERSAL_ACCESSIBILITY_WCAG_COMPLIANCE_STANDARD.md`.
+
+---
+
 # Common Mistakes
 
 Avoid:
