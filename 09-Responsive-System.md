@@ -171,7 +171,9 @@ Validate this specifically: check the implementation at exactly **1280px** width
 
 # Standard Breakpoints & Containers
 
-Every project must use the following responsive container system unless the project explicitly defines a different one.
+> **Next.js projects are excluded.** Do not use the table below in a Next.js project. Use the `@theme` breakpoints and `@utility container` defined in Chapter 29 (*Container & Breakpoints*) instead.
+
+Every non-Next.js project must use the following responsive container system unless the project explicitly defines a different one.
 
 | Breakpoint | Container |
 |------------|----------:|

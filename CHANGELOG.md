@@ -4,6 +4,17 @@
 
 This chapter will be fully populated from the original engineering standard while preserving all explicit rules, checklists, examples, and code samples.
 
+## 2026-12-08
+
+- **29-NextJS-Project-Standards.md** - new *Container & Breakpoints* section: `@theme` with `--breakpoint-*: initial` and six breakpoints (sm 640 to 3xl 1920), plus an `@utility container` (15px padding, centered, stepped `max-width`). The container is now exactly `className="container"` (no `mx-auto px-4`). Rule 12 and the Styling System bullets point to it.
+- **09-Responsive-System.md** - Next.js excluded from the generic breakpoint table; points to Chapter 29.
+- **CLAUDE.md** - now the single canonical global rule file; `~/.claude/CLAUDE.md` only imports it. Chapters load on demand instead of all 35 at start. Added precedence, `noindex` go-live exit, reduced-motion requirement for smooth scroll, Lighthouse tie-breaker. Generic slider rule, spacing pointer. Dropped the duplicated reference CSS.
+- **README.md** - now the chapter router (task to chapters) and is imported by CLAUDE.md.
+
+## 2026-12-07
+
+- **29-NextJS-Project-Standards.md**, **CLAUDE.md** - Next.js container rule changed: use only the `container` class defined in the project's `globals.css`; custom container widths (`max-w-[…]`, extra container classes) are forbidden.
+
 ## 2026-11-02
 
 - **31-Global-Build-Rules.md** (new) - 13 global build rules: automated overlap detector in QA, flipped Figma images, laptop-fit up to 1200px, scroll animations, dropdown menu, video + image hero slider, sticky header on scroll-up only, statistics counters, favicon check, button / link hover, Figma image crops, `app.min.css` / `pages.min.css` output and keyframe animation on small curved objects (last two HTML / Laravel only).

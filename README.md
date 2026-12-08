@@ -1,45 +1,32 @@
 # Frontend Engineering Handbook
 
-> Master documentation index.
+Master index and chapter router. `CLAUDE.md` imports this file, so keep it short.
 
-## Status
+## Load on demand
 
-This repository structure has been initialized.
+Read only the chapters the task touches. Never bulk-read the handbook.
 
-The handbook is intended to be populated from the original engineering standard without omitting any mandatory rule.
+| Task | Chapters |
+|------|----------|
+| New project / setup | 01, 02, 04, 23 |
+| Figma implementation / validation | 03, 20 |
+| PHP / CMS | 05, 12 |
+| HTML / CSS / SASS / tokens | 06, 07, 08, 09, 10 |
+| Components, header, navigation, sliders | 11, 16, 17, 18 |
+| JavaScript | 13 |
+| Accessibility / performance | 14, 15 |
+| Page / section build rules (animations, hover, favicon, images) | 31 |
+| Browser QA / final QA / delivery | 19, 21, 22 |
+| Next.js project | 29 (container and breakpoints: heading *Container & Breakpoints*) |
+| Laravel project | 30 |
+| Pitfalls, patterns, decisions | 24, 25, 26, 27, 28 |
+| "run QA test" | FRONTEND-QA-TEST.md (only when asked) |
+| What changed recently | CHANGELOG.md (only when asked) |
 
-## Contents
+Large chapters (03, 29, 30, FRONTEND-QA-TEST): search for the heading you need and read that section, not the whole file.
 
-- 01-Introduction.md
-- 02-Core-Workflow.md
-- 03-Figma-Standards.md
-- 04-Project-Architecture.md
-- 05-PHP-Architecture.md
-- 06-HTML-Standards.md
-- 07-CSS-Standards.md
-- 08-SASS-Architecture.md
-- 09-Responsive-System.md
-- 10-Design-Tokens.md
-- 11-Components.md
-- 12-CMS-Development.md
-- 13-JavaScript-Standards.md
-- 14-Accessibility.md
-- 15-Performance.md
-- 16-Header-Standards.md
-- 17-Navigation.md
-- 18-Slider-Standards.md
-- 19-Browser-QA.md
-- 20-Figma-Validation.md
-- 21-Final-QA.md
-- 22-Delivery.md
-- 23-New-Project-Checklist.md
-- 24-AI-Development-Rules.md
-- 25-Common-Mistakes.md
-- 26-Best-Practices.md
-- 27-Reference-Implementations.md
-- 28-Engineering-Decisions.md
-- 29-NextJS-Project-Standards.md
-- 30-Laravel-Project-Standards.md
-- 31-Global-Build-Rules.md
-- CHANGELOG.md
-- FRONTEND-QA-TEST.md — on-demand full QA audit workflow (run when asked to "run QA test")
+## Chapters
+
+01 Introduction · 02 Core Workflow · 03 Figma Standards · 04 Project Architecture · 05 PHP Architecture · 06 HTML Standards · 07 CSS Standards · 08 SASS Architecture · 09 Responsive System · 10 Design Tokens · 11 Components · 12 CMS Development · 13 JavaScript Standards · 14 Accessibility · 15 Performance · 16 Header Standards · 17 Navigation · 18 Slider Standards · 19 Browser QA · 20 Figma Validation · 21 Final QA · 22 Delivery · 23 New Project Checklist · 24 AI Development Rules · 25 Common Mistakes · 26 Best Practices · 27 Reference Implementations · 28 Engineering Decisions · 29 Next.js Project Standards · 30 Laravel Project Standards · 31 Global Build Rules
+
+Files are `NN-Title-Case.md` in this folder.

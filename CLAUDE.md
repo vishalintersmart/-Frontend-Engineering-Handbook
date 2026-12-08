@@ -1,171 +1,75 @@
 # Global Frontend Engineering Instructions
 
-These instructions apply to every project.
+Canonical global rules. `~/.claude/CLAUDE.md` imports this file; edit rules here only.
 
-## Coding Standards
+## Precedence
 
-Read and follow the guidance from:
+1. The project's own `CLAUDE.md` and the user's explicit request.
+2. This file.
+3. The chapters (see the router below).
 
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\01-Introduction.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\02-Core-Workflow.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\03-Figma-Standards.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\04-Project-Architecture.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\05-PHP-Architecture.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\06-HTML-Standards.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\07-CSS-Standards.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\08-SASS-Architecture.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\09-Responsive-System.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\10-Design-Tokens.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\11-Components.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\12-CMS-Development.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\13-JavaScript-Standards.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\14-Accessibility.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\15-Performance.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\16-Header-Standards.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\17-Navigation.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\18-Slider-Standards.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\19-Browser-QA.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\20-Figma-Validation.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\21-Final-QA.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\22-Delivery.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\23-New-Project-Checklist.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\24-AI-Development-Rules.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\25-Common-Mistakes.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\26-Best-Practices.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\27-Reference-Implementations.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\28-Engineering-Decisions.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\29-NextJS-Project-Standards.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\30-Laravel-Project-Standards.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\31-Global-Build-Rules.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\CHANGELOG.md"
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\README.md"
+On a conflict, follow the higher item and tell the user.
 
-Always:
+## Handbook router
 
-- Produce production-ready code.
-- Prioritize performance and accessibility.
-- Follow semantic HTML.
-- Preserve existing project architecture.
-- Avoid unnecessary dependencies.
+@README.md
 
+Chapters are in this folder. Read only what the task needs.
 
-# RESPONSIVE DEVELOPMENT
+## Always
 
-Every implementation must follow the project's standard responsive container system.
+- Production-ready code. Performance and accessibility first.
+- Semantic HTML.
+- Preserve the existing project architecture. Reuse components, tokens, CSS and JS before adding new ones.
+- No unnecessary dependencies.
+- Missing requirement: ask. Do not guess.
 
-Use the following breakpoints and container widths unless the project explicitly defines a different system.
+## Responsive: Next.js projects
 
-## Breakpoints & Containers
+Next.js projects use their own container and breakpoints. Full CSS: chapter 29, heading *Container & Breakpoints*. Read that section before writing layout code.
 
-| Breakpoint | Container Max Width |
-|------------|--------------------:|
-| 0px        | Fluid (100%)        |
-| 576px      | 540px               |
-| 768px      | 720px               |
-| 992px      | 960px               |
-| 1200px     | 1140px              |
-| 1440px     | 1320px              |
-| 1600px     | 1480px              |
-| 1920px     | 1680px              |
+- Markup is exactly `className="container"`. No `mx-auto`, `px-*`, `max-w-*` or other classes on it.
+- Breakpoints: `sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536, `3xl` 1920.
+- Never use the table below in Next.js.
+- Not applied to Next.js unless asked: SASS, smooth scroll, sticky-header `is-stuck`, the Lighthouse block.
 
-Reference CSS:
+## Responsive: all other projects
 
-```css
-.container {
-    width: 100%;
-    margin-inline: auto;
-    padding-inline: 16px;
-}
+| Breakpoint | Container max-width |
+|-----------:|--------------------:|
+| 0 | 100% |
+| 576px | 540px |
+| 768px | 720px |
+| 992px | 960px |
+| 1200px | 1140px |
+| 1440px | 1320px |
+| 1600px | 1480px |
+| 1920px | 1680px |
 
-@media (min-width: 576px) {
-    .container {
-        max-width: 540px;
-    }
-}
+- `.container { width: 100%; margin-inline: auto; padding-inline: 16px; }`, then one `@media (min-width: Npx) { .container { max-width: Mpx; } }` per row. Reference CSS: chapter 09.
+- Write literal `@media (min-width: …)` queries inline every time. No SASS breakpoint mixin (`@include respond(...)`). No SASS variables for breakpoint or container pixel values.
+- One container system. Same horizontal padding on every page. No new breakpoint values without approval.
+- Check Desktop, Laptop, Tablet and Mobile before calling a task done.
 
-@media (min-width: 768px) {
-    .container {
-        max-width: 720px;
-    }
-}
+## Sliders
 
-@media (min-width: 992px) {
-    .container {
-        max-width: 960px;
-    }
-}
+Never set `overflow` on a slider library's track or wrapper (Splide `.splide__track`, Swiper, Embla viewport). The library's core CSS clips. Override only what the approved design needs.
 
-@media (min-width: 1200px) {
-    .container {
-        max-width: 1140px;
-    }
-}
+## Section spacing
 
-@media (min-width: 1440px) {
-    .container {
-        max-width: 1320px;
-    }
-}
+Reuse the project's section-spacing tokens (chapter 10). Same spacing between adjacent sections. No one-off values unless the design needs them. Scale proportionally per breakpoint.
 
-@media (min-width: 1600px) {
-    .container {
-        max-width: 1480px;
-    }
-}
+## HTML, Laravel and PHP projects only
 
-@media (min-width: 1920px) {
-    .container {
-        max-width: 1680px;
-    }
-}
-```
+- **Smooth scroll:** copy `assets/smoothscroll.js` from this folder unchanged to `assets/js/smoothscroll.js`. Load once with `defer` in the shared layout. Minify in production. It must be off under `prefers-reduced-motion: reduce`. If the file does not do this, tell the user. Chapter 13.
+- **Sticky header:** pins on scroll with the `is-stuck` animation (transform, opacity, shadow only; reduced-motion safe). Chapter 16.
+- **Lighthouse:** aim for 100 in all four categories. If a design requirement blocks it, keep the approved design, do not hack the score, and report the gap and cause. Chapter 15.
+- **Indexing:** keep `noindex, nofollow` on every build until the user announces go-live. Then remind them to remove it (meta tag, `X-Robots-Tag`, `robots.txt`). "Blocked from indexing" is the only accepted SEO failure.
 
-Rules:
+## QA
 
-- **Exception — Next.js projects:** do NOT use the custom container/breakpoint table above. Use Tailwind's default `container` utility (`container mx-auto px-4`) with Tailwind's default breakpoints, and do not define a custom `.container` class.
-- Use the standard `.container` class throughout the project (non-Next.js projects).
-- Do not create multiple container systems unless explicitly required.
-- Keep horizontal padding consistent across all pages.
-- Build responsive layouts around these breakpoints.
-- Do not introduce arbitrary breakpoint values without project approval.
-- Validate layouts on Desktop, Laptop, Tablet, and Mobile before considering a task complete.
-- Implement breakpoints and the container system using plain, literal
-  `@media (min-width: …)` queries written directly wherever needed — exactly
-  as shown in the reference CSS above. Do not wrap them in a SASS
-  breakpoint mixin (e.g. `@include respond(...)`) and do not store the
-  breakpoint/container pixel values in SASS variables. Write the numbers
-  inline every time.
+On "run QA test" (or "run QA", "QA test", "run the QA audit"): read `FRONTEND-QA-TEST.md` in this folder and run Phase 1 to Phase 8 against the current project. Write `FRONTEND-QA-REPORT.md` in the project root. Load that file only for QA.
 
-# SLIDERS / CAROUSELS
+## graphify
 
-- Do not manually set `overflow` on a slider library's track element (e.g.
-  Splide's `.splide__track`). Let the plugin's own core CSS handle clipping;
-  only override plugin styles for properties the approved design actually
-  requires changing.
-
-# SECTION SPACING
-
-Maintain consistent vertical rhythm throughout the project.
-
-- Reuse the project's section spacing system.
-- Adjacent sections should use consistent spacing.
-- Avoid assigning unique spacing values to individual sections unless required by the design.
-- Section spacing should scale proportionally across responsive breakpoints.
-# QA TESTING
-
-When the user says "run QA test" (or "run QA", "QA test", "run the QA audit") in any project,
-read and execute the full workflow in:
-
-"D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\FRONTEND-QA-TEST.md"
-
-Run it against the current project, from Phase 1 (discovery) through Phase 8 (final verification),
-and write the report to `FRONTEND-QA-REPORT.md` in the project root as that file specifies.
-Load this file only when QA is requested; it is not part of the always-read coding standards.
-
-
-# SMOOTH SCROLL, STICKY HEADER & LIGHTHOUSE (all Laravel / HTML / PHP projects)
-
-- **Smooth scroll:** copy "D:\wamp\www\AI_Build\Frontend-Engineering-Handbook\assets\smoothscroll.js" unchanged into the project (`assets/js/smoothscroll.js`), load it once with `defer` in the shared layout, minified in production. See Chapter 13.
-- **Sticky header animation:** every header pins on scroll with the `is-stuck` slide-in/shadow animation (transform/opacity/shadow only, reduced-motion safe). See Chapter 16.
-- **Lighthouse:** target 100 in Performance, Accessibility, Best Practices and SEO with no design compromise. Always keep `noindex, nofollow`; the "blocked from indexing" audit is the only accepted SEO failure. See Chapter 15.
-- Not applied to Next.js projects unless requested.
+`/graphify`: use the graphify skill (`~/.claude/skills/graphify/SKILL.md`) before anything else.

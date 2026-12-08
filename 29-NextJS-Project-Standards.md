@@ -170,10 +170,7 @@ This is the Next.js implementation of the handbook-wide **Figma Fidelity Floor**
 Implement it once in `globals.css` with a single custom property `--u` (= one Figma px) and drive Tailwind's spacing from it. Do not hand-write per-tier values in components.
 
 ```css
-@theme {
-  --spacing: 4px;
-  --breakpoint-3xl: 1920px;
-}
+/* @theme / breakpoints: see "Container & Breakpoints" */
 @media (min-width: 1024px) { :root { --u: min(0.6px,  calc(100svh / 1080)); --spacing: calc(var(--u) * 4); } } /* lg  */
 @media (min-width: 1280px) { :root { --u: min(0.72px, calc(100svh / 1080)); } }                                   /* xl  */
 @media (min-width: 1536px) { :root { --u: min(0.85px, calc(100svh / 1080)); } }                                   /* 2xl */
@@ -185,11 +182,65 @@ Implement it once in `globals.css` with a single custom property `--u` (= one Fi
 - `--u` is capped at `100svh / 1080` for lg/xl/2xl so 1080-design-px full-height sections still fit short laptop windows. 3xl is not capped (exact values win).
 - Above 1920px the design does **not** keep growing — it holds at the Figma size.
 - The tier ratios (0.6 / 0.72 / 0.85) are the defaults; use others only if the design requires, and record them in the project's docs.
-- The `container` is **not** scaled with the tier — keep Tailwind's default `container mx-auto px-4`. On xl/lg the content therefore sits closer to the screen edge than in Figma; this is expected.
-- **Never add any other class to the `container` element.** It is exactly `className="container mx-auto px-4"` and nothing else. Put spacing, flex/grid, positioning, etc. on a child wrapper (or the parent section), not on the container.
+- The `container` is **not** scaled with the tier — keep the `globals.css` `container` utility (see *Container & Breakpoints*). On xl/lg the content therefore sits closer to the screen edge than in Figma; this is expected.
+- **Never add any other class to the `container` element.** It is exactly `className="container"` and nothing else — no `mx-auto`/`px-*` (the utility already centers and pads), no custom width classes. Put spacing, flex/grid, positioning, etc. on a child wrapper (or the parent section), not on the container.
 - **Positioned elements (`relative`/`absolute`/`fixed`/`sticky`) get an explicit `z-*` utility** (`z-0`, `z-10`, `z-20`…) whenever stacking matters — overlays, decorative backgrounds, badges, sticky headers, slider arrows. Use a small consistent scale; no arbitrary huge values.
 
 Verify at 1920×1080, ~1600×1000, ~1300×800 and ~1100×800: measure `--u` (1, 0.85, 0.72, 0.6), check every section for clipping and horizontal overflow (only carousels/marquees may exceed the viewport).
+
+---
+
+# Container & Breakpoints
+
+**Overrides Chapter 09 and the global responsive table for every Next.js project.** Put this in `globals.css` once. Tailwind v4, no `tailwind.config.js`.
+
+```css
+@theme {
+  --spacing: 4px;
+  --breakpoint-*: initial;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+  --breakpoint-3xl: 1920px;
+}
+
+@utility container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 15px;
+
+  @media (min-width: 640px) {
+    max-width: 95%;
+  }
+
+  @media (min-width: 1024px) {
+    max-width: 920px;
+  }
+
+  @media (min-width: 1280px) {
+    max-width: 1150px;
+  }
+
+  @media (min-width: 1400px) {
+    max-width: 1300px;
+  }
+
+  @media (min-width: 1536px) {
+    max-width: 1380px;
+  }
+
+  @media (min-width: 1920px) {
+    max-width: 1720px;
+  }
+}
+```
+
+- Utilities: `sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536, `3xl` 1920. The 1400px container step is a plain media query, not a utility.
+- Markup is exactly `className="container"`.
+- `--spacing: 4px` is the base; Rule 12 overrides it with `calc(var(--u) * 4)` from `lg` up.
+- Not applied to Next.js unless requested: SASS, `smoothscroll.js`, the sticky-header `is-stuck` pattern and the Lighthouse block in the global file.
 
 ---
 
@@ -261,8 +312,8 @@ export default function page() {
 
 # Styling System (Tailwind v4, no config file)
 
-- **Container (MUST):** use Tailwind's default `container` utility — `className="container mx-auto px-4"`. Do **not** define a custom `.container` class (no `@layer components { .container {…} }`, no `@utility container` override) and do not apply the generic container table from the global instructions / Chapter 09 to Next.js projects. Tailwind's default max-widths apply (`sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536). `mx-auto` and the horizontal padding are explicit utilities because Tailwind v4's `container` does not center or pad by itself; keep the same padding on every page.
-- Breakpoints are defined once, in `globals.css` under `@theme inline`. **Read that file before assuming any breakpoint number.** Different Next.js/Tailwind-v4 projects define genuinely different breakpoint sets — do not import a breakpoint table from a previous project or from this handbook's generic PHP-era table (Chapter 09) without checking whether the current project already defines its own.
+- **Container (MUST):** see *Container & Breakpoints* below. Use only the `container` class; never custom container widths (no `max-w-[…]`, no per-section width wrappers, no second container class), and never the generic container table from Chapter 09.
+- Breakpoints are defined once, in `globals.css`. **Read that file before assuming any breakpoint number.** A project that already defines its own set keeps it; a new project uses the set below. Never import a table from another project or from Chapter 09.
 - Reuse existing utility classes (title/heading classes, text classes, brand-gradient classes) before writing new arbitrary-value Tailwind. If two components need the same 55px-bold-heading treatment, that is a signal a shared class already exists — grep for it before inventing a duplicate.
 - Prefer normal Tailwind specificity or `cn()`-based class merging over the `!important` modifier. The one accepted exception: overriding a **shared UI primitive's own conditional classes** (e.g. a default chevron icon's `hidden`/`inline` toggle classes baked into a shared `Accordion`/`Select` component) where plain specificity does not reliably win. When you do reach for `!`, keep it scoped to that one override, matching whatever precedent already exists in the project for the same problem.
 - Dark mode: if the project uses a `.dark` class strategy (`next-themes`), give every new custom color an explicit `dark:` counterpart — do not ship a component that only looks right in light mode.
@@ -306,7 +357,7 @@ import SectionHeading from "@/components/common/section-heading";
 export default function CuratedProducts({ data }) {
   return (
     <section className="py-(--section-space)">
-      <div className="container mx-auto px-4">
+      <div className="container">
         <SectionHeading eyebrow={data.eyebrow} title={data.title} />
         <ProductSlider products={data.products} />   {/* only this ships JS */}
       </div>

@@ -472,6 +472,40 @@ Verify the appropriate use of:
 
 Do not require every section to contain a heading if that is not semantically appropriate.
 
+### Heading hierarchy criteria (mandatory, every page)
+
+Check the rendered DOM, visible headings only (ignore `display:none` mobile/desktop duplicates), in document order.
+
+* Exactly one `h1` per page.
+* Section headings are `h2`; sub-items inside a section are `h3`; items under an `h3` are `h4`, and so on.
+* Never skip a level going down (for example `h2` to `h4`). Going back up any number of levels is fine.
+* No heading may appear before the heading that owns it (for example an `h3` card title placed before its section `h2` in the DOM).
+* Choose the level by outline position, never by font size. Style with classes.
+* Do not use a heading tag only for styling, and do not use `div` or `p` for a real title inside a section.
+* Doubled text from a visually hidden copy plus an `aria-hidden` visual copy (the project `Heading` aurora pattern) is intentional and not a defect.
+* Very large heading counts (for example hundreds of carousel items rendered at once) are a P3 note, not a hierarchy failure.
+
+Example outline:
+
+```html
+<h1>Web Accessibility Basics</h1>
+  <h2>Why Hierarchy Matters</h2>
+    <h3>Screen Readers</h3>
+    <h3>Search Engines</h3>
+  <h2>Common Mistakes</h2>
+    <h3>Skipping Levels</h3>
+      <h4>Jumping From H2 to H4</h4>
+```
+
+Quick check (run in the browser console or via the browser tool):
+
+```js
+[...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(h => h.getClientRects().length)
+  .reduce((o, h) => { const l = +h.tagName[1]; if (l - o.p > 1) o.bad.push(o.p + '->' + l + ' ' + h.textContent.trim().slice(0, 40)); o.p = l; return o; }, { p: 0, bad: [] }).bad
+```
+
+Any result is a defect. Report each one in the Issue Register.
+
 ### Validation success criteria
 
 * No unresolved HTML errors attributable to the project.
@@ -1371,6 +1405,7 @@ The project should be considered QA-ready only when all applicable criteria have
 * [ ] No significant failed asset requests.
 * [ ] No unresolved HTML validation errors attributable to the project.
 * [ ] No duplicate IDs or broken internal anchors.
+* [ ] One `h1` per page and no skipped, misplaced or out-of-order heading levels.
 
 ### Security
 
