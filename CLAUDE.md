@@ -26,6 +26,8 @@ Read only the chapters the task needs. Search a large chapter for its heading in
 - Section spacing: reuse the project's tokens (chapter 10), no one-off values.
 - HTML / PHP / Laravel / WordPress: `noindex, nofollow` on every build until the user announces go-live.
 
+- HTML validation (every build, every stack that outputs HTML): run the W3C Nu validator (https://validator.w3.org/nu/) on each page before calling work done, and fix every error and warning in our code. Use the rendered HTML for PHP / WordPress / Laravel / Next.js. Prefer a local run (`vnu.jar` or `html-validate`) for localhost or private pages; never upload private or pre-launch content to the public validator without asking. If a validator could not be run, say so; do not claim a pass. Warnings that come from third-party embeds are reported, not hidden.
+
 ## Safety and scope
 
 - Never expose, print, commit or store credentials, tokens, SMTP passwords, keys or production secrets in code, Markdown, logs, screenshots or Graphify. Env vars or a secrets manager; document variable names only (chapter 38 §4).
